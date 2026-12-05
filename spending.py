@@ -24,7 +24,7 @@ def category_total(spending, category, month):
 def top_category(spending, month):
     totals = {}
     for category in spending: #Fill in the table
-        totals[category] = month
+        totals[category] = category_total(spending, category, month)
     return max(totals, key = totals.get) #The key with the largest value
 
 #Total amount spent in a month
