@@ -1,0 +1,5 @@
+<h1>Spending for {{ month }}</h1>
+<p>Most of my money went to: <strong>{{ top }}</strong></p>
+<ul>
+    {% for line in lines %}<li>{{ line }}</li>{% endfor %}
+</ul>
