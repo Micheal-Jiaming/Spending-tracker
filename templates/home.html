@@ -1,0 +1,14 @@
+<h1>My Spending</h1>
+
+<form method="post" action="/add">
+    <input name="date" type="date" required>
+    <input name="category" placeholder="Category" required>
+    <input name="amount" type="number" step="0.01" placeholder="Amount" required>
+    <button>Add</button>
+</form> 
+
+<h2>Recent</h2>
+<ul>
+    {% for line in lines%}<li>{{ line }}</li>{% endfor %}
+</ul>
+<p><a href="/summary"> This month's summary</a></p>

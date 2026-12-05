@@ -27,6 +27,9 @@ class ExpenseDB: #The Facade: the only place in the app that writes SQL.
     def all(self):
         return self.run("select date, category, amount from expenses")
 
+    def recent(self, limit=10):
+        return self.run("select date, category, amount from expenses order by date desc limit ?", (limit,))
+
 def load_db(path=DB): #The adapter: rows of tuples in, M1's dict out
     data = {}
     for date, category, amount in ExpenseDB(path).all():
