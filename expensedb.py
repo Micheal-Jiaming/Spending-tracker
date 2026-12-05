@@ -23,3 +23,14 @@ class ExpenseDB: #The Facade: the only place in the app that writes SQL.
         return self.run("""select category, sum(amount) from expenses
                            where date like ? group by category
                            order by sum(amount) desc""", (month + "%",))
+
+    def all(self):
+        return self.run("select date, category, amount from expenses")
+
+def load_db(path=DB): #The adapter: rows of tuples in, M1's dict out
+    data = {}
+    for date, category, amount in ExpenseDB(path).all():
+        if category not in data:
+            data[category] = []
+        data[category].append((date, amount))
+    return data
