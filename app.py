@@ -2,7 +2,7 @@ from flask import Flask, request, render_template, redirect
 from expensedb import ExpenseDB, load_db
 import spending as sp
 
-app = Flask(__name__)
+app = Flask(__name__) #The controller: every route lives here
 db = ExpenseDB()
 
 @app.get("/summary")
